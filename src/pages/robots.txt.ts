@@ -1,10 +1,13 @@
+import { url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const site = import.meta.env.SITE ?? "https://f9xr.org";
 const robotsTxt = `
 User-agent: *
-Disallow: /_astro/
+Disallow: ${base}/_astro/
 
-Sitemap: ${new URL("sitemap-index.xml", import.meta.env.SITE).href}
+Sitemap: ${new URL(url("/sitemap-index.xml"), site).href}
 `.trim();
 
 export const GET: APIRoute = () => {

@@ -40,5 +40,9 @@ export function getDir(path: string): string {
 }
 
 export function url(path: string) {
-	return joinUrl("", import.meta.env.BASE_URL, path);
+	const base = import.meta.env.BASE_URL || "/";
+	if (path.startsWith(base)) return path;
+	// Also handle when path already contains the base without trailing slash normalization edge cases.
+	if (base !== "/" && path.startsWith(base.slice(0, -1) + "/")) return path;
+	return joinUrl("", base, path);
 }
