@@ -22,7 +22,7 @@ export async function GET(context: APIContext) {
 
 	return rss({
 		title: siteConfig.title,
-		description: siteConfig.subtitle || "No description",
+		description: siteConfig.description,
 		site,
 		items: blog.map((post) => {
 			const content =
@@ -38,6 +38,6 @@ export async function GET(context: APIContext) {
 				}),
 			};
 		}),
-		customData: `<language>${siteConfig.lang}</language>`,
+		customData: `<language>${siteConfig.lang}</language><managingEditor>hello@f9xr.org (F9XR Team)</managingEditor>`,
 	});
 }

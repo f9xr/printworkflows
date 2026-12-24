@@ -1,7 +1,8 @@
 {
-  "name": "fuwari",
+  "name": "printworkflows",
+  "description": "Print WorkFlow by F9XR Team. Actionable AI systems for modern businesses.",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

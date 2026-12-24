@@ -1,7 +1,9 @@
 
 # Contributing
 
-Thank you for your interest in contributing!
+Thank you for your interest in contributing to Print WorkFlow.
+
+This repo publishes repeatable AI blueprints by F9XR Team. Keep template changes small, and follow `README.md` plus the adapted skills in `skills/` when you write or edit a post.
 
 ## Before You Start
 

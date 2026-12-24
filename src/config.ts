@@ -8,34 +8,48 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "Fuwari",
-	subtitle: "Demo Site",
-	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
+	title: "Print WorkFlow",
+	subtitle: "Actionable AI systems for modern businesses",
+	description:
+		"A curated library of actionable AI systems for modern businesses. Every post gives you the exact prompts, tool stack and steps to automate operations, marketing and sales.",
+	keywords: [
+		"AI workflows",
+		"AI agents",
+		"business automation",
+		"AI prompts",
+		"marketing automation",
+		"sales automation",
+		"operations automation",
+		"F9XR Team",
+	],
+	ogImage: "/og-image.png",
+	twitterSite: "", // No X/Twitter handle published on f9xr.org
+	contactUrl: "https://f9xr.org/pages/contact.html",
+	lang: "en",
 	themeColor: {
-		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
-		fixed: false, // Hide the theme color picker for visitors
+		hue: 221, // F9XR brand blue
+		fixed: true,
 	},
 	banner: {
 		enable: false,
-		src: "assets/images/demo-banner.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-		position: "center", // Equivalent to object-position, only supports 'top', 'center', 'bottom'. 'center' by default
+		src: "/og-image.png",
+		position: "center",
 		credit: {
-			enable: false, // Display the credit text of the banner image
-			text: "", // Credit text to be displayed
-			url: "", // (Optional) URL link to the original artwork or artist's page
+			enable: false,
+			text: "",
+			url: "",
 		},
 	},
 	toc: {
-		enable: true, // Display the table of contents on the right side of the post
-		depth: 2, // Maximum heading depth to show in the table, from 1 to 3
+		enable: true,
+		depth: 2,
 	},
 	favicon: [
-		// Leave this array empty to use the default favicon
-		// {
-		//   src: '/favicon/icon.png',    // Path of the favicon, relative to the /public directory
-		//   theme: 'light',              // (Optional) Either 'light' or 'dark', set only if you have different favicons for light and dark mode
-		//   sizes: '32x32',              // (Optional) Size of the favicon, set only if you have favicons of different sizes
-		// }
+		{ src: "/favicon/favicon-light-32.png", theme: "light", sizes: "32x32" },
+		{ src: "/favicon/favicon-light-180.png", theme: "light", sizes: "180x180" },
+		{ src: "/favicon/favicon-dark-32.png", theme: "dark", sizes: "32x32" },
+		{ src: "/favicon/favicon-dark-180.png", theme: "dark", sizes: "180x180" },
+		{ src: "/favicon/favicon-light-192.png", sizes: "192x192" },
 	],
 };
 
@@ -45,46 +59,72 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{
-			name: "GitHub",
-			url: "https://github.com/saicaca/fuwari", // Internal links should not include the base path, as it is automatically added
-			external: true, // Show an external link icon and will open in a new tab
+			name: "F9XR Team",
+			url: "https://f9xr.org",
+			external: true,
 		},
 	],
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "assets/images/demo-avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "Lorem Ipsum",
-	bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+	avatar: "/avatar.png",
+	name: "F9XR Team",
+	bio: "Print WorkFlow is a curated library of actionable AI systems for modern businesses. Built by F9XR Team, f9xr.org.",
 	links: [
 		{
-			name: "Twitter",
-			icon: "fa6-brands:twitter", // Visit https://icones.js.org/ for icon codes
-			// You will need to install the corresponding icon set if it's not already included
-			// `pnpm add @iconify-json/<icon-set-name>`
-			url: "https://twitter.com",
+			name: "F9XR Team",
+			icon: "fa6-solid:globe",
+			url: "https://f9xr.org",
 		},
 		{
-			name: "Steam",
-			icon: "fa6-brands:steam",
-			url: "https://store.steampowered.com",
+			name: "LinkedIn",
+			icon: "fa6-brands:linkedin-in",
+			url: "https://www.linkedin.com/company/f9xrteam",
 		},
 		{
 			name: "GitHub",
 			icon: "fa6-brands:github",
-			url: "https://github.com/saicaca/fuwari",
+			url: "https://github.com/f9xr",
+		},
+		{
+			name: "Instagram",
+			icon: "fa6-brands:instagram",
+			url: "https://instagram.com/f9xrteam",
+		},
+		{
+			name: "Facebook",
+			icon: "fa6-brands:facebook-f",
+			url: "https://www.facebook.com/profile.php?id=61586225441401",
+		},
+		{
+			name: "YouTube",
+			icon: "fa6-brands:youtube",
+			url: "https://www.youtube.com/@QuarterlyLIV",
+		},
+		{
+			name: "Pinterest",
+			icon: "fa6-brands:pinterest-p",
+			url: "https://pinterest.com/f9xr",
+		},
+		{
+			name: "WhatsApp",
+			icon: "fa6-brands:whatsapp",
+			url: "https://wa.me/message/X3KGWTAJ6Z6NB1",
+		},
+		{
+			name: "Email",
+			icon: "fa6-solid:envelope",
+			url: "mailto:hello@f9xr.org",
 		},
 	],
 };
 
 export const licenseConfig: LicenseConfig = {
 	enable: true,
-	name: "CC BY-NC-SA 4.0",
-	url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+	name: "F9XR Team terms",
+	url: "https://f9xr.org/legals/terms.html",
 };
 
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
-	// Note: Some styles (such as background color) are being overridden, see the astro.config.mjs file.
-	// Please select a dark theme, as this blog theme currently only supports dark background color
 	theme: "github-dark",
 };

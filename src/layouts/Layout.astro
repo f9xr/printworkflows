@@ -66,6 +66,41 @@ if (!lang) {
 }
 const siteLang = lang.replace("_", "-");
 
+// Build absolute, base-aware URLs for canonical and social metadata.
+const siteUrl = new URL(url("/"), Astro.site ?? Astro.url).href;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const pageDescription = description?.trim() || siteConfig.description;
+const ogImageURL = new URL(url(siteConfig.ogImage), Astro.site ?? Astro.url).href;
+
+const socialProfiles = profileConfig.links
+	.filter(link => link.url.startsWith("http"))
+	.map(link => link.url);
+
+const organizationJsonLd = {
+	"@type": "Organization",
+	"@id": "https://f9xr.org/#organization",
+	name: "F9XR Team",
+	url: "https://f9xr.org/",
+	description: "Architects of Digital Precision. Websites, AI systems and SEO for modern businesses.",
+	sameAs: socialProfiles,
+};
+
+const websiteJsonLd = {
+	"@type": "WebSite",
+	"@id": `${siteUrl}#website`,
+	url: siteUrl,
+	name: siteConfig.title,
+	alternateName: "Print WorkFlow by F9XR Team",
+	description: siteConfig.description,
+	inLanguage: siteLang,
+	publisher: { "@id": organizationJsonLd["@id"] },
+};
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@graph": [organizationJsonLd, websiteJsonLd],
+};
+
 const bannerOffsetByPosition = {
 	top: `${BANNER_HEIGHT_EXTEND}vh`,
 	center: `${BANNER_HEIGHT_EXTEND / 2}vh`,
@@ -84,13 +119,24 @@ const bannerOffset =
 		<title>{pageTitle}</title>
 
 		<meta charset="UTF-8" />
-		<meta name="description" content={description || pageTitle}>
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={pageDescription}>
+		<meta name="keywords" content={siteConfig.keywords.join(", ")}>
 		<meta name="author" content={profileConfig.name}>
+		<meta name="robots" content="index, follow, max-image-preview:large">
+		<meta name="referrer" content="strict-origin-when-cross-origin">
+		<link rel="canonical" href={canonicalURL} />
 
 		<meta property="og:site_name" content={siteConfig.title}>
-		<meta property="og:url" content={Astro.url}>
+		<meta property="og:url" content={canonicalURL}>
 		<meta property="og:title" content={pageTitle}>
-		<meta property="og:description" content={description || pageTitle}>
+		<meta property="og:description" content={pageDescription}>
+		<meta property="og:image" content={ogImageURL}>
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Print WorkFlow by F9XR Team">
+		<meta property="og:locale" content="en_US">
 		{setOGTypeArticle ? (
         <meta property="og:type" content="article" />
         ) : (
@@ -98,11 +144,14 @@ const bannerOffset =
         )}
 
 		<meta name="twitter:card" content="summary_large_image">
-		<meta property="twitter:url" content={Astro.url}>
+		<meta property="twitter:url" content={canonicalURL}>
 		<meta name="twitter:title" content={pageTitle}>
-		<meta name="twitter:description" content={description || pageTitle}>
+		<meta name="twitter:description" content={pageDescription}>
+		{siteConfig.twitterSite && <meta name="twitter:site" content={siteConfig.twitterSite}>}
+		{siteConfig.twitterSite && <meta name="twitter:creator" content={siteConfig.twitterSite}>}
+		<meta name="twitter:image" content={ogImageURL}>
+		<meta name="twitter:image:alt" content="Print WorkFlow by F9XR Team">
 
-		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		{favicons.map(favicon => (
 			<link rel="icon"
@@ -148,7 +197,9 @@ const bannerOffset =
 
 		<slot name="head"></slot>
 
-		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={new URL(url('/rss.xml'), Astro.site ?? Astro.url).href}/>
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+
+		<link rel="alternate" type="application/rss+xml" title={`${siteConfig.title} RSS`} href={new URL(url('/rss.xml'), Astro.site ?? Astro.url).href}/>
 
 	</head>
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}

@@ -17,17 +17,17 @@ const fakeResult: SearchResult[] = [
 	{
 		url: url("/"),
 		meta: {
-			title: "This Is a Fake Search Result",
+			title: "Search is off in dev",
 		},
 		excerpt:
-			"Because the search cannot work in the <mark>dev</mark> environment.",
+			"Run <mark>pnpm build && pnpm preview</mark> to search the published blueprints.",
 	},
 	{
 		url: url("/"),
 		meta: {
-			title: "If You Want to Test the Search",
+			title: "Print WorkFlow blueprint library",
 		},
-		excerpt: "Try running <mark>npm build && npm preview</mark> instead.",
+		excerpt: "Search runs on the <mark>built site</mark> with Pagefind.",
 	},
 ];
 
