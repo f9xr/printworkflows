@@ -1,0 +1,102 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { giscusConfig } from "../../config";
+
+const configured = Boolean(giscusConfig.categoryId.trim());
+---
+
+<section
+	class="card-base rounded-[var(--radius-large)] px-6 md:px-9 py-6 mb-4"
+	aria-label={i18n(I18nKey.comments)}
+>
+	<div class="transition font-bold text-black/75 dark:text-white/75 mb-4">
+		{i18n(I18nKey.comments)}
+	</div>
+	{
+		configured ? (
+			<div
+				class="giscus"
+				data-repo={giscusConfig.repo}
+				data-repo-id={giscusConfig.repoId}
+				data-category={giscusConfig.category}
+				data-category-id={giscusConfig.categoryId}
+				data-lang={giscusConfig.lang}
+			/>
+		) : (
+			<p class="transition text-sm text-black/50 dark:text-white/50">
+				Comments are not enabled yet. Set <code>PUBLIC_GISCUS_CATEGORY_ID</code> in the
+				repository variables to enable <a class="link text-[var(--primary)]" href="https://giscus.app" target="_blank" rel="noopener">Giscus</a> on every post.
+			</p>
+		)
+	}
+</section>
+
+<script>
+	function getGiscusTheme(): string {
+		return document.documentElement.classList.contains("dark")
+			? "github-dark"
+			: "github-light";
+	}
+
+	function sendGiscusTheme() {
+		const iframe = document.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+		iframe?.contentWindow?.postMessage(
+			{ giscus: { setConfig: { theme: getGiscusTheme() } } },
+			"https://giscus.app",
+		);
+	}
+
+	function initGiscus() {
+		const container = document.querySelector<HTMLElement>(
+			".giscus[data-repo][data-repo-id][data-category-id]",
+		);
+		if (!container?.dataset.categoryId) return;
+
+		// Clear cached markup after Swup restores a page from cache.
+		container.replaceChildren();
+
+		const script = document.createElement("script");
+		script.src = "https://giscus.app/client.js";
+		script.async = true;
+		script.crossOrigin = "anonymous";
+
+		for (const [key, value] of Object.entries(container.dataset)) {
+			if (!value) continue;
+			const attr = key.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`);
+			script.setAttribute(`data-${attr}`, value);
+		}
+
+		script.setAttribute("data-mapping", "pathname");
+		script.setAttribute("data-strict", "0");
+		script.setAttribute("data-reactions-enabled", "1");
+		script.setAttribute("data-emit-metadata", "0");
+		script.setAttribute("data-input-position", "top");
+		script.setAttribute("data-theme", getGiscusTheme());
+		container.appendChild(script);
+	}
+
+	function setupGiscus() {
+		initGiscus();
+
+		if (window.swup?.hooks) {
+			window.swup.hooks.on("page:view", initGiscus);
+		} else {
+			document.addEventListener("swup:enable", () => {
+				window.swup?.hooks.on("page:view", initGiscus);
+			});
+		}
+	}
+
+	// Swup may re-run page scripts on navigation; register hooks only once.
+	if (!document.documentElement.dataset.giscusReady) {
+		document.documentElement.dataset.giscusReady = "true";
+		setupGiscus();
+
+		new MutationObserver(sendGiscusTheme).observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ["class"],
+		});
+		document.addEventListener("load", sendGiscusTheme, true);
+	}
+</script>

@@ -1,5 +1,6 @@
 ---
 import path from "node:path";
+import Comments from "@components/misc/Comments.astro";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
 import I18nKey from "@i18n/i18nKey";
@@ -65,6 +66,7 @@ const jsonLd = {
     <meta slot="head" property="article:modified_time" content={modifiedDate} />
     <meta slot="head" property="article:section" content={entry.data.category || "AI Workflows"} />
     <meta slot="head" property="article:author" content={profileConfig.name} />
+    <meta slot="head" name="giscus:backlink" content={canonicalURL} />
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
@@ -151,5 +153,7 @@ const jsonLd = {
             </div>}
         </a>
     </div>
+
+    <Comments />
 
 </MainGridLayout>

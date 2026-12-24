@@ -1,5 +1,6 @@
 import type {
 	ExpressiveCodeConfig,
+	GiscusConfig,
 	LicenseConfig,
 	NavBarConfig,
 	ProfileConfig,
@@ -127,4 +128,15 @@ export const licenseConfig: LicenseConfig = {
 
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
 	theme: "github-dark",
+};
+
+// Giscus comments (https://giscus.app), backed by GitHub Discussions on f9xr/printworkflows.
+// Set PUBLIC_GISCUS_CATEGORY_ID (and optionally the other PUBLIC_GISCUS_* vars) as
+// repository variables in GitHub Actions so the comment box appears on every post.
+export const giscusConfig: GiscusConfig = {
+	repo: import.meta.env.PUBLIC_GISCUS_REPO || "f9xr/printworkflows",
+	repoId: import.meta.env.PUBLIC_GISCUS_REPO_ID || "R_kgDOWby9UQ",
+	category: import.meta.env.PUBLIC_GISCUS_CATEGORY || "General",
+	categoryId: import.meta.env.PUBLIC_GISCUS_CATEGORY_ID || "",
+	lang: import.meta.env.PUBLIC_GISCUS_LANG || "en",
 };

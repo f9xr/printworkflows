@@ -34,6 +34,7 @@ Key files:
 - `src/layouts/Layout.astro`: global metadata, canonical URL, Open Graph, Twitter cards and site JSON-LD.
 - `src/pages/posts/[...slug].astro`: post metadata and `BlogPosting` JSON-LD.
 - `src/pages/rss.xml.ts` and `src/pages/robots.txt.ts`: feed and crawler directives.
+- `src/components/misc/Comments.astro`: Giscus comment widget on every post.
 
 ## Publishing a blueprint
 
@@ -72,6 +73,20 @@ The adapted skills in `skills/` are the source of truth for voice and SEO:
 - `skills/avoid-ai-writing/SKILL.md`: detect and remove AI writing tells.
 - `skills/humanizer/SKILL.md`: keep the meaning, improve the prose.
 - `skills/seo-audit-report/SKILL.md`: audit this Astro site for search readiness.
+
+## Comments (Giscus)
+
+Every post includes a [Giscus](https://giscus.app) comment section backed by GitHub Discussions on `f9xr/printworkflows`. Giscus is free, has no tracking or ads, and needs no API keys or separate backend.
+
+One-time repository setup:
+
+1. In **Settings → General → Features**, enable **Discussions** on `f9xr/printworkflows`.
+2. Install the [Giscus GitHub App](https://github.com/apps/giscus) on the repository.
+3. Create a discussion category named `General` (the **Announcements** type is recommended so only Giscus and maintainers can create discussion threads).
+4. Open [giscus.app](https://giscus.app) with `f9xr/printworkflows`, select **Discussion title contains page `pathname`** and your `General` category, then copy the generated **Category ID**.
+5. In **Settings → Secrets and variables → Actions → Variables**, add `PUBLIC_GISCUS_CATEGORY_ID` with that value. Optional overrides: `PUBLIC_GISCUS_REPO`, `PUBLIC_GISCUS_REPO_ID`, `PUBLIC_GISCUS_CATEGORY`, `PUBLIC_GISCUS_LANG`.
+
+The next deploy injects those variables at build time (`src/config.ts` → `src/components/misc/Comments.astro`). Until `PUBLIC_GISCUS_CATEGORY_ID` is set, posts show a short setup notice instead of a broken widget. The widget follows the site's light/dark switch and re-initializes across Swup page transitions.
 
 ## Content and attribution
 
