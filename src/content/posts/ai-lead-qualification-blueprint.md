@@ -178,4 +178,4 @@ It also drifts when your ideal customer changes. Review 20 scored leads every mo
 
 - [Weekly content engine](https://f9xr.org/printworkflows/posts/weekly-content-engine/)
 - [Meeting notes to actions](https://f9xr.org/printworkflows/posts/meeting-notes-to-actions/)
-- [Customer support triage agent](https://f9xr.org/printworkflows/posts/customer-support-triage-agent/)
+- [Build an AI Support Triage Agent That Never Hits Send](https://f9xr.org/printworkflows/posts/ai-support-inbox-triage-workflow-human-approval/)

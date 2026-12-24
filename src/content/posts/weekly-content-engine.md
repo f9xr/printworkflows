@@ -173,4 +173,4 @@ It also breaks when you draft all seven assets at once. The posts start sounding
 
 - [AI lead qualification blueprint](https://f9xr.org/printworkflows/posts/ai-lead-qualification-blueprint/)
 - [Meeting notes to actions](https://f9xr.org/printworkflows/posts/meeting-notes-to-actions/)
-- [Customer support triage agent](https://f9xr.org/printworkflows/posts/customer-support-triage-agent/)
+- [Build an AI Support Triage Agent That Never Hits Send](https://f9xr.org/printworkflows/posts/ai-support-inbox-triage-workflow-human-approval/)
