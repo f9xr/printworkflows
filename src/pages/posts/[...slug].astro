@@ -32,10 +32,8 @@ const publishedDate = formatDateToYYYYMMDD(entry.data.published);
 const modifiedDate = formatDateToYYYYMMDD(
 	entry.data.updated || entry.data.published,
 );
-const postImageURL = new URL(
-	url(siteConfig.ogImage),
-	Astro.site ?? Astro.url,
-).href;
+const postImageURL = new URL(url(siteConfig.ogImage), Astro.site ?? Astro.url)
+	.href;
 
 const jsonLd = {
 	"@context": "https://schema.org",

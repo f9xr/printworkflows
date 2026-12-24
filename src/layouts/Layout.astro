@@ -70,18 +70,20 @@ const siteLang = lang.replace("_", "-");
 const siteUrl = new URL(url("/"), Astro.site ?? Astro.url).href;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const pageDescription = description?.trim() || siteConfig.description;
-const ogImageURL = new URL(url(siteConfig.ogImage), Astro.site ?? Astro.url).href;
+const ogImageURL = new URL(url(siteConfig.ogImage), Astro.site ?? Astro.url)
+	.href;
 
 const socialProfiles = profileConfig.links
-	.filter(link => link.url.startsWith("http"))
-	.map(link => link.url);
+	.filter((link) => link.url.startsWith("http"))
+	.map((link) => link.url);
 
 const organizationJsonLd = {
 	"@type": "Organization",
 	"@id": "https://f9xr.org/#organization",
 	name: "F9XR Team",
 	url: "https://f9xr.org/",
-	description: "Architects of Digital Precision. Websites, AI systems and SEO for modern businesses.",
+	description:
+		"Architects of Digital Precision. Websites, AI systems and SEO for modern businesses.",
 	sameAs: socialProfiles,
 };
 
